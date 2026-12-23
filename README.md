@@ -64,20 +64,6 @@ on `main`.
 
 Full U = 1–20 table: notebook 06.
 
-## Have we found an edge?
-
-**Yes, against modelled Hard opponents.** Fixed table30 wins **31.3%**
-(31.52 / 31.39 / 31.18 across three seeds, 10,000 games each) vs 25% fair
-share — **+6.3 pp**, roughly 15 standard errors, call success 62.1%.
-In betting terms (1 unit even money): edge = 2p − 1 applied per decision;
-calling only below 30% posterior converts the table prior into positive
-expected value, funded by opponents who overbid and over-challenge.
-
-**Caveats.** Edge is vs our Hard AI model, not a theorem: against equally
-optimal play it shrinks toward fair share, and table30 threshold was tuned
-on one field (validated on fresh seeds, not fresh opponent types). Live
-test results are reported separately below.
-
 ## Experiments (10,000 games each, 4 players)
 
 These are **simulated environments, not live play**: a Python game engine
@@ -117,6 +103,20 @@ never page/DOM labels for covered dice. Results: 23 Dec series 4 won / 1
 lost of 5; 24 Dec table30 test won 1/1 in 19 rounds. Small samples —
 simulation (10,000 games) is the measurement, live play is the sanity check.
 Mimic simulation: branch `experiment/kuakua-environment`.
+
+## Have we found an edge?
+
+**Yes, against modelled Hard opponents.** Fixed table30 wins **31.3%**
+(31.52 / 31.39 / 31.18 across three seeds, 10,000 games each) vs 25% fair
+share — **+6.3 pp**, roughly 15 standard errors, call success 62.1%.
+In betting terms (1 unit even money): edge = 2p − 1 applied per decision;
+calling only below 30% posterior converts the table prior into positive
+expected value, funded by opponents who overbid and over-challenge.
+
+**Caveats.** Edge is vs our Hard AI model, not a theorem: against equally
+optimal play it shrinks toward fair share, and table30 threshold was tuned
+on one field (validated on fresh seeds, not fresh opponent types). Live
+test results are reported separately below.
 
 ## Files
 
