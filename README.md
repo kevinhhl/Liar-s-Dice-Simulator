@@ -29,6 +29,21 @@ shade and a 30% call threshold it becomes the best policy tested:
 **31.3% win vs Hard field** (fair 25%), replicated out-of-sample
 (notebooks 07–08).
 
+## Floor = m + U/3
+
+Let **m** = matching dice in your cup (face + wild 1s), **U** = unseen dice,
+**T** = total matching dice on the table. Each unseen die matches with
+probability 1/6 (the face) + 1/6 (wild 1) = **1/3**. By linearity of
+expectation over indicator variables:
+
+$$E[T] = m + U \cdot \tfrac13 = m + \frac{U}{3} \equiv \text{Floor}$$
+
+Floor is an expectation, not a minimum: Var(T) = 2U/9, so SD at U=15 is
+1.83 dice. Bidding at floor is ~60% true (discreteness/tie bonus); one
+above drops to ~38%. Under 叫齋 (bidding 1s, wilds dead) match probability
+falls to 1/6 and Floor = m + U/6. Full derivation: `docs/floor_derivation.md`
+on `main`.
+
 ## Optimal strategy
 
 1. **Open** most frequent non-1 face at Floor − 2, Floor = m + U/3.
