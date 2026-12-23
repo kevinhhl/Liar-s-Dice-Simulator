@@ -81,6 +81,16 @@ kuakua.app test won 1/1 — consistent, not conclusive.
 
 ## Experiments (10,000 games each, 4 players)
 
+These are **simulated environments, not live play**: a Python game engine
+deals seeded random dice, bots act by fixed policies, and 10,000 complete
+elimination games are aggregated. Abstractly, an environment is defined by
+player count, dice per player, wild-die rule, legal-bid rules, penalty
+(die loss vs drink), opponent policies, and scoring bonuses. Changing any
+component defines a new environment; results transfer only where components
+match. Simulation measures strategy vs modelled opponents with tight
+standard errors (~0.43 pp); live play, described separately below, is a
+small-sample sanity check against a real implementation.
+
 | Notebook | Test | Seat 0 win |
 |---|---|---:|
 | 05 | 2D matrix raw policy vs rule | 11.84% vs 24.51% |
@@ -88,7 +98,6 @@ kuakua.app test won 1/1 — consistent, not conclusive.
 | 07 | Fixed table, threshold sweep 25/30/35/40 | **31.52%** at 30% |
 | 08 | Repeat table30, fresh seeds | 31.39% / 31.18% |
 
-Live test (kuakua.app, Hard AI, party scoring): won 1/1, 19 rounds.
 
 ## Live environment — kuakua.app
 
