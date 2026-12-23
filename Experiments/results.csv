@@ -1,0 +1,9 @@
+date,experiment,config,players,games,seed,seat,strategy,win_pct,dice_lost,calls,call_success_pct,source
+2026-12-24,floor-matrix-table,table,4,10000,20261224,0,table,11.84,47335,65219,47.39,notebook05-matrix
+2026-12-24,floor-matrix-table,table,4,10000,20261224,1,hard,41.93,38463,33805,56.1,notebook05-matrix
+2026-12-24,floor-matrix-table,table,4,10000,20261224,2,hard,28.91,42409,38616,55.41,notebook05-matrix
+2026-12-24,floor-matrix-table,table,4,10000,20261224,3,hard,17.32,45684,36251,55.95,notebook05-matrix
+2026-12-24,floor-matrix-table,rule,4,10000,20261224,0,rule,24.51,43581,45495,57.37,notebook05-matrix
+2026-12-24,floor-matrix-table,rule,4,10000,20261224,1,hard,26.79,42915,42797,58.53,notebook05-matrix
+2026-12-24,floor-matrix-table,rule,4,10000,20261224,2,hard,24.91,43460,42741,57.77,notebook05-matrix
+2026-12-24,floor-matrix-table,rule,4,10000,20261224,3,hard,23.79,43741,42664,57.83,notebook05-matrix
