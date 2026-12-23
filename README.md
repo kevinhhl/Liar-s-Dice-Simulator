@@ -12,9 +12,29 @@
 
 ---
 
-> **Status:** Local working draft — not yet committed or published.
-> Final Instinct replication results are pending; see
+> **Status:** Preliminary draft. Final Instinct replication results are pending; see
 > [`results/PENDING_FINAL_RESULTS.md`](results/PENDING_FINAL_RESULTS.md).
+
+## 🧮 The floor formula, derived
+
+For a bid on a face 2–6 while 1s are wild, let **m** be your matching dice
+(the face plus your wild 1s — known exactly) and **U** the unseen dice in
+everyone else's cups. The table total is T = m + X, where X is the matching
+dice among the unseen.
+
+1. One unseen die matches with probability 1/6 (the face) + 1/6 (wild 1) = **1/3**.
+2. X is a sum of U indicators each with expectation 1/3, so by linearity of
+   expectation E[X] = **U/3** — no independence assumption needed.
+3. Therefore E[T] = m + U/3. That expected total is the floor:
+
+$$\boxed{\text{Floor} = m + \frac{U}{3}}$$
+
+The floor is an expectation, not a minimum: X ~ Binomial(U, 1/3), with
+SD = √(2U/9) — about 1.83 dice on a fresh 4-player table. A bid exactly at an
+integer floor is better than a coin flip (4 players, m = 3: bid 8 is 59.59%
+true, bid 9 is 38.16%). After 叫齋 kills the wilds, the same derivation with
+match probability 1/6 gives Floor = m + U/6. Full derivation:
+[`docs/floor_derivation.md`](docs/floor_derivation.md).
 
 ## 📓 Notebooks
 
