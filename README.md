@@ -55,6 +55,11 @@ on `main`.
 
 ## Universal table — P(bid true %)
 
+**U** = unseen dice = total dice on table − dice in your cup.
+**k** = matches still needed from unseen dice = bid quantity q − your
+matches m (your face count + wild 1s). Read row U, column k.
+Example: 20 total, you hold 5, bid 8, you match 3 → U=15, k=5 → 59.6%.
+
 | U \ k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 5 | 100.0 | 86.8 | 53.9 | 21.0 | 4.5 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
