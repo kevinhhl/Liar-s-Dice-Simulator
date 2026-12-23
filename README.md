@@ -23,10 +23,11 @@ should you bid, and when should you call bluff? The central quantity is the
 **floor**, Floor = m + U/3 — the expected number of matching dice on the table,
 where m is your known matches including wild 1s and U is the unseen dice. The
 floor is derived below from first principles. A Monte Carlo simulation of
-10,000 iterations per table size (2–10 players) then derives the full
-probability matrix from simulated rolls and asserts that it approximates the
-exact binomial expectation within a small delta (mean |delta| = 0.123 pp,
-max |delta| = 1.18 pp). Policy simulations of 10,000 games each test three
+10,000 iterations per table size (2–10 players) derives the probability
+matrix from simulated rolls and asserts that it aligns with the exact
+binomial formula within a small delta (mean |delta| = 0.123 pp,
+max |delta| = 1.18 pp, observed variance 0.70x theoretical). Because they
+align, the published matrix is derived from the pure-math formula. Policy simulations of 10,000 games each test three
 hypotheses: bidding your most frequent non-1 face, whether naming 1s drives
 that edge, and whether signal-aware bluff-calling beats chart-only calling.
 Finally, the edge is defined in betting terms: if every player risks 1 unit
@@ -105,7 +106,7 @@ Full treatment: [`docs/floor_derivation.md`](docs/floor_derivation.md).
    iteration; estimate each of the 774 matrix entries as the empirical
    frequency of m + X ≥ q. Assert approximation to exact expectation:
    mean |delta| < 0.5 pp and max |delta| < 2.0 pp. Result: mean 0.123 pp,
-   max 1.18 pp — assertion passed. The published matrix is the simulated one.
+   max 1.18 pp — assertion passed. The published matrix is then derived from the exact formula, with the simulation as validation.
 2. **Fresh-table face test.** 200,000 simulated opening cups (4 players);
    compare P(bid true) for the mode face, second face and a random face at
    fixed quantities 7, 8, 9.
@@ -127,14 +128,14 @@ Full treatment: [`docs/floor_derivation.md`](docs/floor_derivation.md).
 | 01 | [`01_exact_odds_2_to_10_players.ipynb`](notebooks/01_exact_odds_2_to_10_players.ipynb) | Exact binomial odds for 2–10 players; the sharp line at your floor |
 | 02 | [`02_mode_face_and_bidding_ones.ipynb`](notebooks/02_mode_face_and_bidding_ones.ipynb) | H1 and H2: most-frequent-face hypothesis and the bidding-1s ablation |
 | 03 | [`03_call_timing_and_signals.ipynb`](notebooks/03_call_timing_and_signals.ipynb) | H3: when to call bluff — chart odds vs bidding signals |
-| 04 | [`04_monte_carlo_probability_matrix.ipynb`](notebooks/04_monte_carlo_probability_matrix.ipynb) | Derives the probability matrix by Monte Carlo (10,000 iterations) and asserts small delta vs expectation |
+| 04 | [`04_monte_carlo_probability_matrix.ipynb`](notebooks/04_monte_carlo_probability_matrix.ipynb) | Derives the matrix by Monte Carlo (10,000 iterations), asserts alignment with the exact formula |
 
 ## 🗂️ Supporting files
 
 | Path | Contents |
 |---|---|
 | [`docs/floor_derivation.md`](docs/floor_derivation.md) | Full derivation of Floor = m + U/3 |
-| [`docs/probability_matrix.md`](docs/probability_matrix.md) | Probability matrix derived by Monte Carlo simulation (10,000 iterations), 2–10 players |
+| [`docs/probability_matrix.md`](docs/probability_matrix.md) | Probability matrix derived from the exact pure-math formula, 2–10 players (validated by Monte Carlo) |
 | [`data/monte_carlo_probability_matrix.csv`](data/monte_carlo_probability_matrix.csv) | Monte Carlo matrix with exact expectation and delta per entry |
 | [`src/liars_dice_simulator.py`](src/liars_dice_simulator.py) | Seat-rotated policy-ablation simulator, seed `20261223` |
 | [`data/simulation_results.csv`](data/simulation_results.csv) | Headline results from every experiment so far |
