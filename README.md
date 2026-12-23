@@ -90,6 +90,26 @@ kuakua.app test won 1/1 — consistent, not conclusive.
 
 Live test (kuakua.app, Hard AI, party scoring): won 1/1, 19 rounds.
 
+## Live environment — kuakua.app
+
+Live tests run at [kuakua.app bar games](https://kuakua.app/en/games/bar-games),
+free, no account, in Kevin's Chrome. Settings: English, 3 AI opponents,
+**Hard** difficulty, **party scoring on**.
+
+Rules differ from pure Hong Kong bar 大話骰 (loser drinks, dice never lost)
+and from straight Perudo: kuakua is **elimination** (challenge loser loses
+a die, last standing wins) with Hong Kong flavour — opening bid at least
+player count, face ladder 2<3<4<5<6<1 (bidding 1s strongest at same
+quantity, 叫齋-like), 圍骰 party bonuses (+2 pure/all-1s, +1 mixed wild).
+Party bonuses inflate true counts above binomial priors; strategy shades
+floor +0.5/+1.0 in small-cup endgames.
+
+Integrity rule: visibly peek before every decision, read only shown dice,
+never page/DOM labels for covered dice. Results: 23 Dec series 4 won / 1
+lost of 5; 24 Dec table30 test won 1/1 in 19 rounds. Small samples —
+simulation (10,000 games) is the measurement, live play is the sanity check.
+Mimic simulation: branch `experiment/kuakua-environment`.
+
 ## Files
 
 - `notebooks/05_floor_matrix_table.ipynb` — 2D matrix test
