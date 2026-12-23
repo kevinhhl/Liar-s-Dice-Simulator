@@ -77,7 +77,7 @@ expected value, funded by opponents who overbid and over-challenge.
 **Caveats.** Edge is vs our Hard AI model, not a theorem: against equally
 optimal play it shrinks toward fair share, and table30 threshold was tuned
 on one field (validated on fresh seeds, not fresh opponent types). Live
-kuakua.app test won 1/1 — consistent, not conclusive.
+test results are reported separately below.
 
 ## Experiments (10,000 games each, 4 players)
 
