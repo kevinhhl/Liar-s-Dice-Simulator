@@ -30,7 +30,8 @@
 |---|---|
 | [`src/liars_dice_simulator.py`](src/liars_dice_simulator.py) | Seat-rotated policy-ablation simulator — Hong Kong 叫齋 rules and wilds-never-die variant, seed `20261223` |
 | [`data/simulation_results.csv`](data/simulation_results.csv) | Headline results from every experiment so far |
-| [`figures/`](figures/) | Charts used in the notebooks, plus the reference odds tables (2–10 players) |
+| [`docs/probability_matrix.md`](docs/probability_matrix.md) | Full exact-odds probability matrix, 2–10 players |
+| [`data/exact_odds_tables.csv`](data/exact_odds_tables.csv) | Same matrix, machine-readable |
 
 ## 💡 Headline conclusions
 
