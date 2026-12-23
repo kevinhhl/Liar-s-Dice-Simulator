@@ -25,3 +25,13 @@ Conclusion: representations equivalent; universal more general, 2D friendlier;
 both fail as raw decision rules vs rule policy 24.51%.
 Notebook: `notebooks/06_universal_table.ipynb`
 Data: `data/universal_table.csv`
+
+## 2026-12-24 — Notebook 07: fixed table policy (autonomous)
+
+Runtime: simulation 61.9s total; notebook execution 62.8s, zero errors.
+Fix: signal shade +0.5/extra face bidder, call only below threshold with
+no good raise. Sweep 25/30/35/40% vs rule, 10,000 games each.
+Best thr30 win 31.52% vs rule 24.51% vs broken table 11.84%.
+Caveat threshold tuned same seed/field; out-of-sample validation pending.
+Notebook: `notebooks/07_fixed_table_policy.ipynb`
+Data: `data/fixed_table_policy.csv`
