@@ -35,3 +35,11 @@ Best thr30 win 31.52% vs rule 24.51% vs broken table 11.84%.
 Caveat threshold tuned same seed/field; out-of-sample validation pending.
 Notebook: `notebooks/07_fixed_table_policy.ipynb`
 Data: `data/fixed_table_policy.csv`
+
+## 2026-12-24 — Notebook 08: repeat table30 out-of-sample
+
+Runtime: simulation 36.1s total; notebook execution 37.1s, zero errors.
+table30 fresh seeds 31.39%/31.18% vs rule 24.72%, original 31.52%.
+Validated, not seed-tuning artefact.
+Notebook: `notebooks/08_fixed_table_repeat.ipynb`
+Data: `data/fixed_table_repeat.csv`

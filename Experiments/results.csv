@@ -31,3 +31,15 @@ date,experiment,config,players,games,seed,seat,strategy,win_pct,dice_lost,calls,
 2026-12-24,fixed-table-policy,rule,4,10000,20261224,1,hard,26.79,42915,42797,58.53,notebook07-matrix
 2026-12-24,fixed-table-policy,rule,4,10000,20261224,2,hard,24.91,43460,42741,57.77,notebook07-matrix
 2026-12-24,fixed-table-policy,rule,4,10000,20261224,3,hard,23.79,43741,42664,57.83,notebook07-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261225,0,table30,31.39,41615,38610,62.11,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261225,1,hard,20.11,44986,44660,56.54,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261225,2,hard,20.94,44718,44165,57.42,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261225,3,hard,27.56,42708,46592,59.02,notebook08-matrix
+2026-12-24,fixed-table-repeat,rule,4,10000,20261225,0,rule,24.72,43529,45922,58.22,notebook08-matrix
+2026-12-24,fixed-table-repeat,rule,4,10000,20261225,1,hard,25.92,43195,42778,57.79,notebook08-matrix
+2026-12-24,fixed-table-repeat,rule,4,10000,20261225,2,hard,25.78,43272,43186,57.9,notebook08-matrix
+2026-12-24,fixed-table-repeat,rule,4,10000,20261225,3,hard,23.58,43943,42053,57.51,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261226,0,table30,31.18,41761,37982,62.08,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261226,1,hard,20.83,44782,44528,57.24,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261226,2,hard,21.02,44654,44590,58.06,notebook08-matrix
+2026-12-24,fixed-table-repeat,table30,4,10000,20261226,3,hard,26.97,42878,46975,58.44,notebook08-matrix
