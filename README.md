@@ -6,7 +6,6 @@
 
 **Branch `experiment/floor-matrix-table`** · 4-player simulations · 1s wild
 
-*Honest face, lying quantity.*
 
 </div>
 
@@ -132,8 +131,25 @@ Mimic simulation: branch `experiment/kuakua-environment`.
 Notebooks 01–04 and docs inherited from `main`: exact odds, mode face,
 call timing, Monte Carlo matrix validation.
 
-## Caveats
+## Caveats — assumptions and variables
 
-Edge measured vs modelled Hard opponents; vs equally optimal play it
-shrinks toward fair. Party scoring （圍骰） and bidding signals shift true
-probabilities above table priors — shade accordingly.
+Yes: caveats restate assumptions and fixed variables, and what changes if
+they differ.
+
+**Assumptions.** Fair independent dice; 1s wild except when bidding 1s;
+bids reveal information only through face choice (signal shade +0.5 per
+extra bidder is an estimate, not derived); opponents do not adapt within
+a game; no collusion; no rake or fees.
+
+**Variables fixed in simulation.** 4 players, 5 dice each, elimination
+penalty, Hard opponent policy (informed rule, 20% bluff), table30 call
+threshold tuned on this field, seeds 20261224–20261226.
+
+**If variables differ.** More/fewer players or dice: table still exact
+(U, k only), but win-rate edge re-measures. Drink penalty instead of
+elimination: objective becomes drinks avoided per round, positional
+externality disappears. Stronger/adaptive opponents: edge shrinks toward
+fair share; weaker opponents: edge grows. Party scoring bonuses: true
+counts exceed binomial priors, shade floor upward. Different bluff/call
+frequencies in field: optimal threshold moves away from 30% — re-sweep
+before trusting it.
