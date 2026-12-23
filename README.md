@@ -12,9 +12,6 @@
 
 ---
 
-> **Status:** Preliminary draft. Final Instinct replication results are pending; see
-> [`results/PENDING_FINAL_RESULTS.md`](results/PENDING_FINAL_RESULTS.md).
-
 ## Abstract
 
 This project studies Liar's Dice (大話骰) as a problem in applied probability:
