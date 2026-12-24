@@ -58,6 +58,28 @@ Example: 20 total, you hold 5, bid 8, you match 3 → U=15, k=5 → 59.6%.
 
 ![Universal table worked example](figures/universal_table_example.svg)
 
+**Recap — how the probability is calculated.** Each unseen die matches
+the bid face with probability 1/6 (the face itself) + 1/6 (wild 1) =
+1/3, independently. With U unseen dice, matches among them follow
+Binomial(U, 1/3). You already hold m matches, so a bid of q needs
+k = q − m further matches:
+
+$$P(\text{bid true}) = P(\text{Binomial}(U, \tfrac13) \ge k)
+= \sum_{i=k}^{U} \binom{U}{i} \left(\tfrac13\right)^i
+\left(\tfrac23\right)^{U-i}$$
+
+Worked example above: U = 15 unseen dice, k = 5 matches still needed,
+so P(bid true) = P(Binomial(15, 1/3) >= 5) = 59.6%.
+
+Floor is the expectation of the same distribution:
+E[total] = m + U/3. Bidding at floor is therefore roughly 60% true
+(discreteness: total exactly q counts as true), one above floor drops
+toward 38%. Under 叫齋 (bidding 1s, wilds dead) match probability falls
+to 1/6, Floor = m + U/6, and the table must be recomputed with p = 1/6.
+Signal shade adjusts k downward by 0.5 per extra player who bid the
+face, reflecting information in their bids.
+
+
 | U \ k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 5 | 100.0 | 86.8 | 53.9 | 21.0 | 4.5 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
