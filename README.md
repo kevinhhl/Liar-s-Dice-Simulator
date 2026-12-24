@@ -23,10 +23,6 @@ through U. The 2D matrix (your dice × total dice) and the universal U/k
 table are the same function — diagonals constant — proved identical in
 simulation (notebooks 05–06).
 
-Used raw as a decision rule the table fails (11.84% win). Fixed with signal
-shade and a 30% call threshold it becomes the best policy tested:
-**31.3% win vs Hard field** (fair 25%), replicated out-of-sample
-(notebooks 07–08).
 
 ## Floor = m + U/3
 
@@ -60,6 +56,8 @@ on `main`.
 matches m (your face count + wild 1s). Read row U, column k.
 Example: 20 total, you hold 5, bid 8, you match 3 → U=15, k=5 → 59.6%.
 
+![Universal table worked example](figures/universal_table_example.jpg)
+
 | U \ k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 5 | 100.0 | 86.8 | 53.9 | 21.0 | 4.5 | 0.4 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -89,39 +87,42 @@ small-sample sanity check against a real implementation.
 | 08 | Repeat table30, fresh seeds | 31.39% / 31.18% |
 
 
-## Live environment — kuakua.app
+## Threshold
 
-Live tests run at [kuakua.app bar games](https://kuakua.app/en/games/bar-games),
-free, no account, in Kevin's Chrome. Settings: English, 3 AI opponents,
-**Hard** difficulty, **party scoring on**.
+The call threshold is the posterior probability below which challenging
+beats raising: call only when signal-adjusted P(bid true) < threshold
+and no raise has P(true) >= raise bar. It is a tunable argument, not a
+constant. Sweeps (10,000 games each): vs Hard optimum 30% (25% and 35%
+both lower across seeds); vs naive optimum 20-25% (63.19-64.82%, calling
+rarely lets naive opponents execute each other); vs adaptive 25%;
+rational field indifferent 20-40% (~25% fair share, equilibrium
+indifference). Randomising threshold per decision hurt
+(23.65-25.46% vs fixed ~25.1-25.2%): unpredictability without opponent
+modelling is noise, not mixed strategy. Absent-face special threshold
+also hurt (thr50 29.87% vs control 33.13%): absence is already priced
+through m in k = q - m. Endgame threshold changes hurt. Conclusion:
+keep 30% vs informed fields, lower toward 20-25% vs under-calling
+fields, re-sweep when field composition changes.
 
-Rules differ from pure Hong Kong bar 大話骰 (loser drinks, dice never lost)
-and from straight Perudo: kuakua is **elimination** (challenge loser loses
-a die, last standing wins) with Hong Kong flavour — opening bid at least
-player count, face ladder 2<3<4<5<6<1 (bidding 1s strongest at same
-quantity, 叫齋-like), 圍骰 party bonuses (+2 pure/all-1s, +1 mixed wild).
-Party bonuses inflate true counts above binomial priors; strategy shades
-floor +0.5/+1.0 in small-cup endgames.
+## Overall observations across simulations
 
-Integrity rule: visibly peek before every decision, read only shown dice,
-never page/DOM labels for covered dice. Results: 23 Dec series 4 won / 1
-lost of 5; 24 Dec table30 test won 1/1 in 19 rounds. Small samples —
-simulation (10,000 games) is the measurement, live play is the sanity check.
-Mimic simulation: branch `experiment/kuakua-environment`.
-
-## Have we found an edge?
-
-**Yes, against modelled Hard opponents.** Fixed table30 wins **31.3%**
-(31.52 / 31.39 / 31.18 across three seeds, 10,000 games each) vs 25% fair
-share — **+6.3 pp**, roughly 15 standard errors, call success 62.1%.
-In betting terms (1 unit even money): edge = 2p − 1 applied per decision;
-calling only below 30% posterior converts the table prior into positive
-expected value, funded by opponents who overbid and over-challenge.
-
-**Caveats.** Edge is vs our Hard AI model, not a theorem: against equally
-optimal play it shrinks toward fair share, and table30 threshold was tuned
-on one field (validated on fresh seeds, not fresh opponent types). Live
-test results are reported separately below.
+- **Scale:** 190+ simulation configurations, 10,000 games each
+  (106 local self-improvement runs appended since `main` alone:
+  1,060,000 games, target 1,000,000 reached and stopped), 2–10 players, plus exact binomial derivation and
+  Monte Carlo matrix validation (774 entries, mean |delta| 0.123 pp).
+- **Live environments tested: 3** — kuakua.app (Hard AI, party scoring,
+  5 wins / 6 completed games), dudo.ai (CFR opponent, 1–1), FunNode
+  (attempted, stopped before result). Live play is sanity check only;
+  simulation is measurement.
+- **Edge:** fixed table policy ~31.3% vs Hard field (fair 25%),
+  ~1.25x fair share 3–10 players; rational field returns fair share at
+  every threshold; naive field optimum thr20 (63.19%); mixed/colluding
+  fields below fair through positional externality; seat after strongest,
+  before weakest won 74.29% in mixed field.
+- **Self-improvement (local, uncommitted):** open Floor-3 + raise bar 45%
+  validated 33.3-33.8% vs Hard (+2.06 pp, 3 seeds); randomised threshold,
+  bluff substitution, endgame threshold and opponent modelling all
+  harmful as implemented; shade 0.5 and thr30 remain optimal.
 
 ## Files
 
@@ -182,3 +183,42 @@ before trusting it.
 - **Status.** Repo closed 24 Dec 2026. Simulations, exact tables and
   logs consolidated on `main` via consolidation PR; experiment branches
   deleted after merge. No further nightly experiments.
+
+## Plan
+
+1. Kevin merges consolidation PR #3 (`close/consolidate-results`).
+2. One batched PR thereafter: notebook 12 self-improvement
+   (106 local runs, 1,060,000 games), data CSVs, experiment log,
+   README strategy update (Floor-3 opening, 45% raise bar,
+   field-specific threshold, seat selection), universal-table image.
+   Notebooks rerun end-to-end zero errors before upload; plan reviewed
+   by Kevin before commit approval. Binary image upload route to verify
+   (snapshot push is text-only; may need Kevin's Chrome).
+3. Delete experiment branches after merge. Repo not archived.
+
+## Next test cases
+
+1. Shade 0.4 validation, fresh seeds, Hard/adaptive/table fields.
+2. Opening bluff (distinct from call-substitution bluff, which failed).
+3. Opponent modelling redesign: per-opponent call-rate posterior,
+   threshold adjustment sign/scale sweep.
+4. Equilibrium mixed strategy heads-up (CFR / exact solve small dice).
+5. Absent-face subset tagging: call success conditional on face absent,
+   bidder type, shade level.
+6. Kuakua party-scoring shade recalibration; Hong Kong bar drink rules.
+7. Collusion detection: never-call pair identification, seat escape.
+
+## Current hypotheses
+
+- H1: Floor-3 + raise bar 45% generalises across fields/seeds
+  (validated Hard/adaptive/table/heads-up; falsified if fresh-seed
+  edge <= 0).
+- H2: Optimal threshold is field-specific: 30% informed, 20-25% naive,
+  25% adaptive, indifferent rational.
+- H3: Seat after strongest, before weakest is largest free edge in
+  mixed fields (74.29% observed).
+- H4: Deterministic calibrated policy beats naive randomisation;
+  adaptive/CFR opponents require opponent modelling or equilibrium
+  mixing, not parameter tuning.
+- H5: Absence of bid face in hand is already priced through m;
+  special absent-face aggression is harmful (thr50 29.87 vs 33.13%).
