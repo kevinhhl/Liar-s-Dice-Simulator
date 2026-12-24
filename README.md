@@ -4,7 +4,7 @@
 
 ### One table, any player count · exact binomial odds · tested strategy
 
-**Closed 24 Dec 2026** · consolidated results · 1s wild
+**Ongoing experiment** · **1,060,000 games simulated** in local self-improvement batches alone · 1s wild
 
 
 </div>
@@ -185,7 +185,7 @@ counts exceed binomial priors, shade floor upward. Different bluff/call
 frequencies in field: optimal threshold moves away from 30% — re-sweep
 before trusting it.
 
-## Closing conclusion (24 Dec 2026)
+## Conclusion so far
 
 - **Universal floor table.** Bid maths depends only on unseen dice U and
   matches needed k = q − m: P(true) = P(Binomial(U, 1/3) ≥ k). Player
@@ -202,14 +202,15 @@ before trusting it.
   negative. Rule policy vs rational field: 17.72%.
 - **Live check.** Against dudo.ai CFR opponent, play was ~even 1–1 —
   consistent with no edge against near-optimal play.
-- **Status.** Repo closed 24 Dec 2026. Simulations, exact tables and
-  logs consolidated on `main` via consolidation PR; experiment branches
-  deleted after merge. No further nightly experiments.
+- **Status.** Ongoing experiment. 1,060,000 games simulated in local
+  self-improvement batches (106 runs x 10,000), plus 190+ configurations
+  overall. Hypotheses, simulations and README revisions continue on a
+  rolling basis; results batched into PRs after plan review.
 
 ## Plan
 
-1. Kevin merges consolidation PR #3 (`close/consolidate-results`).
-2. One batched PR thereafter: notebook 12 self-improvement
+1. Consolidation PR #3 merged to `main` 25 Dec 2026.
+2. One batched PR next: notebook 12 self-improvement
    (106 local runs, 1,060,000 games), data CSVs, experiment log,
    README strategy update (Floor-3 opening, 45% raise bar,
    field-specific threshold, seat selection), universal-table image.
