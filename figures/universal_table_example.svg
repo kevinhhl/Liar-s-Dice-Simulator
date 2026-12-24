@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" font-family="Arial, sans-serif">
+<rect width="900" height="520" fill="#f4f7fb"/>
+<text x="450" y="48" text-anchor="middle" font-size="32" font-weight="bold" fill="#12263a">Liar's Dice Example Explained</text>
+<text x="450" y="82" text-anchor="middle" font-size="19" fill="#33475b">20 total dice · You hold 5 · Someone bids 8 · You match 3 → 59.6%</text>
+<rect x="50" y="115" width="380" height="150" rx="14" fill="#e3eef9" stroke="#7aa7cc"/>
+<text x="75" y="150" font-size="22" font-weight="bold" fill="#14507e">A · Unseen dice (U)</text>
+<text x="75" y="190" font-size="20" fill="#12263a">U = Total − Your cup</text>
+<text x="75" y="225" font-size="24" font-weight="bold" fill="#14507e">U = 20 − 5 = 15</text>
+<rect x="470" y="115" width="380" height="150" rx="14" fill="#fdebd7" stroke="#e0a35c"/>
+<text x="495" y="150" font-size="22" font-weight="bold" fill="#9a5510">B · Matches needed (k)</text>
+<text x="495" y="190" font-size="20" fill="#12263a">k = Bid quantity − Your matches</text>
+<text x="495" y="225" font-size="24" font-weight="bold" fill="#9a5510">k = 8 − 3 = 5</text>
+<text x="50" y="315" font-size="22" font-weight="bold" fill="#12263a">Universal table: row U = 15, column k = 5</text>
+<g font-size="19" text-anchor="middle">
+<rect x="50" y="335" width="800" height="42" fill="#d9e6f2"/>
+<text x="110" y="363" font-weight="bold">U \ k</text><text x="230" y="363">3</text><text x="350" y="363">4</text>
+<text x="470" y="363" font-weight="bold" fill="#9a5510">5</text><text x="590" y="363">6</text><text x="710" y="363">7</text>
+<rect x="50" y="377" width="800" height="48" fill="#ffffff"/>
+<rect x="410" y="377" width="120" height="48" fill="#fdebd7" stroke="#e07b1f" stroke-width="3"/>
+<text x="110" y="408" font-weight="bold">15</text><text x="230" y="408">92.1</text><text x="350" y="408">79.1</text>
+<text x="470" y="408" font-weight="bold" fill="#9a5510">59.6%</text><text x="590" y="408">38.2</text><text x="710" y="408">20.3</text>
+</g>
+<rect x="50" y="445" width="800" height="55" rx="12" fill="#fff3cf"/>
+<text x="450" y="480" text-anchor="middle" font-size="19" fill="#5c4a12">59.6% chance the 15 hidden dice contain at least 5 matches — bid likely true.</text>
+</svg>

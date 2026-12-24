@@ -56,7 +56,7 @@ on `main`.
 matches m (your face count + wild 1s). Read row U, column k.
 Example: 20 total, you hold 5, bid 8, you match 3 → U=15, k=5 → 59.6%.
 
-![Universal table worked example](figures/universal_table_example.jpg)
+![Universal table worked example](figures/universal_table_example.svg)
 
 | U \ k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
