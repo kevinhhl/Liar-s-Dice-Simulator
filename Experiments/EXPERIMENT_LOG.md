@@ -43,3 +43,55 @@ table30 fresh seeds 31.39%/31.18% vs rule 24.72%, original 31.52%.
 Validated, not seed-tuning artefact.
 Notebook: `notebooks/08_fixed_table_repeat.ipynb`
 Data: `data/fixed_table_repeat.csv`
+
+---
+
+# Player-Count Edge — Experiment Log
+
+Branch `experiment/player-count-edge` from `main`.
+
+## 2026-12-24 — Notebook 05: 2/3/4-player table30 edge
+
+Runtime: simulation 47.0s total; notebook execution 48.5s, zero errors.
+Hypothesis: edge positive all counts, pp largest heads-up declining.
+Design: 10,000 games/config, seed 20261224, seat0 table30 vs Hard,
+rule control. Results: 2p 57.61% (+7.61pp), 3p 41.22% (+7.89pp),
+4p 31.52% (+6.52pp); rule at fair share. Conclusion: edge general,
+peaks 3p, relative edge grows with table size.
+Notebook: `notebooks/05_player_count_edge.ipynb`
+Data: `data/player_count_edge.csv`
+
+## 2026-12-24 — Notebook 06: more players 5-10
+
+Runtime: simulation 316.3s total; notebook execution 317.2s, zero errors.
+Plan reviewed/approved by Kevin before commit (players to 10).
+10,000 games/config, seed 20261224. table30 edge +4.90/+3.07/+3.54/+2.84/
++2.28/+2.77pp at 5-10p, relative ~1.2-1.28x. Hypothesis confirmed.
+Notebook: `notebooks/06_more_players_edge.ipynb`
+Data: `data/more_players_edge.csv`
+
+---
+
+# Opponent Strategies — Experiment Log
+
+Branch `experiment/opponent-strategies` from `main`, plan approved by Kevin.
+
+## 2026-12-24 — Notebook 05: opponent combinations, threshold sweep
+
+Runtime: simulation ~445s; notebook execution 446.3s, zero errors after
+autonomous colluder best-None bug fix and full rerun.
+6 scenarios x thresholds 20-40% + control, 10,000 games each, seed 20261224.
+All-rational ~25% all thresholds; vs_naive optimum thr20 63.19%;
+vs_hard thr30 31.52%; mixed/colluders below fair (positional externality);
+adaptive erodes edge; rule vs rational 17.72%.
+Notebook: `notebooks/05_opponent_strategies.ipynb`
+Data: `data/opponent_strategies.csv`
+
+---
+
+## 2026-12-24 — Closing consolidation
+
+Notebooks renumbered 09 player-count (2-4p), 10 more-players (5-10p),
+11 opponent-strategies. All rerun end-to-end zero errors before upload.
+Repo closed 24 Dec 2026 pending Kevin merge of consolidation PR;
+branches deleted after merge.

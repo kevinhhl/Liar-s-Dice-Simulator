@@ -4,7 +4,7 @@
 
 ### One table, any player count · exact binomial odds · tested strategy
 
-**Branch `experiment/floor-matrix-table`** · 4-player simulations · 1s wild
+**Closed 24 Dec 2026** · consolidated results · 1s wild
 
 
 </div>
@@ -129,6 +129,9 @@ test results are reported separately below.
 - `notebooks/06_universal_table.ipynb` — universal table equivalence
 - `notebooks/07_fixed_table_policy.ipynb` — autonomous fix + sweep
 - `notebooks/08_fixed_table_repeat.ipynb` — out-of-sample repeat
+- `notebooks/09_player_count_edge.ipynb` — 2–4 players, 10,000 games each
+- `notebooks/10_more_players_edge.ipynb` — 5–10 players, 10,000 games each
+- `notebooks/11_opponent_strategies.ipynb` — opponent fields × threshold sweep
 - `Experiments/EXPERIMENT_LOG.md` — dated log with runtimes
 - `Experiments/results.csv` — all results
 - `data/*.csv` — per-experiment data
@@ -158,3 +161,24 @@ fair share; weaker opponents: edge grows. Party scoring bonuses: true
 counts exceed binomial priors, shade floor upward. Different bluff/call
 frequencies in field: optimal threshold moves away from 30% — re-sweep
 before trusting it.
+
+## Closing conclusion (24 Dec 2026)
+
+- **Universal floor table.** Bid maths depends only on unseen dice U and
+  matches needed k = q − m: P(true) = P(Binomial(U, 1/3) ≥ k). Player
+  count is irrelevant to bid probability except through U — one table
+  serves 2–10 players (notebooks 05–06, 09–10; edge ~1.25× fair share
+  3–10 players vs Hard field).
+- **Threshold per opponent field.** The 30% call threshold is a tunable
+  argument, not a constant: optimum 20% vs naive (63.19% win), 30% vs
+  Hard (31.52%), 25% vs adaptive; mixed/colluding fields put agent below
+  fair share through positional externality (notebook 11).
+- **Rational field = no edge.** All-rational table play returns fair
+  share at every threshold (~25%); edge exists only against systematic
+  opponent mistakes, and house rake/fees would make rational play
+  negative. Rule policy vs rational field: 17.72%.
+- **Live check.** Against dudo.ai CFR opponent, play was ~even 1–1 —
+  consistent with no edge against near-optimal play.
+- **Status.** Repo closed 24 Dec 2026. Simulations, exact tables and
+  logs consolidated on `main` via consolidation PR; experiment branches
+  deleted after merge. No further nightly experiments.
